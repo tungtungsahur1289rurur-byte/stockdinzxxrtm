@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>DINZXX STORE - GTA SAMP</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #0a0f1e 0%, #0c1222 100%);
+            min-height: 100vh;
+            padding: 20px;
+            color: #e0e0e0;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        /* Card Style */
+        .card {
+            background: rgba(18, 25, 45, 0.85);
+            backdrop-filter: blur(10px);
+            border-radius: 28px;
+            padding: 24px;
+            margin-bottom: 24px;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            box-shadow: 0 25px 40px -12px rgba(0, 0, 0, 0.5);
+            transition: transform 0.2s, border-color 0.2s;
+        }
+
+        .card:hover {
+            border-color: rgba(0, 255, 255, 0.3);
+        }
+
+        /* Header */
+        .store-header {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .store-name {
+            font-size: 2.4rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, #00ffcc, #00b4ff);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            letter-spacing: 1px;
+            text-shadow: 0 0 15px rgba(0,255,200,0.3);
+        }
+
+        .store-tag {
+            font-size: 0.85rem;
+            color: #8892b0;
+            margin-top: 8px;
+            border-top: 1px solid #1e2a3a;
+            display: inline-block;
+            padding-top: 8px;
+        }
+
+        /* Section Title */
+        .section-title {
+            font-size: 1.5rem;
+            font-weight: 600;
+            margin-bottom: 16px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            border-left: 4px solid #00ffcc;
+            padding-left: 14px;
+        }
+
+        .badge-owner {
+            background: #ff5722;
+            font-size: 0.7rem;
+            padding: 4px 10px;
+            border-radius: 40px;
+            font-weight: normal;
+            color: white;
+            margin-left: 10px;
+        }
+
+        /* Produk Grid */
+        .produk-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-top: 10px;
+        }
+
+        .produk-item {
+            background: rgba(0, 255, 204, 0.08);
+            border: 1px solid rgba(0, 255, 204, 0.2);
+            border-radius: 60px;
+            padding: 8px 20px;
+            font-size: 0.9rem;
+            font-weight: 500;
+            color: #ccf7ff;
+            transition: 0.2s;
+        }
+
+        .produk-item:hover {
+            background: rgba(0, 255, 204, 0.2);
+            border-color: #00ffcc;
+        }
+
+        /* Link Grup */
+        .grup-list {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .grup-link {
+            background: #0f172a;
+            border-radius: 18px;
+            padding: 14px 18px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 12px;
+            border: 1px solid #1e293b;
+            transition: 0.2s;
+        }
+
+        .grup-link:hover {
+            background: #1a2335;
+            border-color: #00ffcc;
+        }
+
+        .grup-nama {
+            font-weight: bold;
+            background: #00ffcc20;
+            padding: 4px 12px;
+            border-radius: 40px;
+            font-size: 0.8rem;
+        }
+
+        .btn-link {
+            background: #0f172a;
+            border: 1px solid #2d3a5e;
+            padding: 8px 18px;
+            border-radius: 40px;
+            color: #00ffcc;
+            text-decoration: none;
+            font-size: 0.85rem;
+            font-weight: 500;
+            transition: 0.2s;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .btn-link:hover {
+            background: #00ffcc;
+            color: #0a0f1e;
+            border-color: #00ffcc;
+        }
+
+        /* Channel */
+        .channel-card {
+            background: linear-gradient(145deg, #0e1625, #0b1020);
+            border-radius: 20px;
+            padding: 16px;
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .channel-title {
+            font-weight: 600;
+            font-size: 1.1rem;
+        }
+
+        .note-edit {
+            background: #1e1b2c;
+            padding: 12px 18px;
+            border-radius: 24px;
+            font-size: 0.8rem;
+            text-align: center;
+            color: #aaa9c2;
+            border-left: 3px solid #ff9800;
+            margin-top: 12px;
+        }
+
+        hr {
+            border-color: #1e2a3a;
+            margin: 18px 0;
+        }
+
+        .footer {
+            text-align: center;
+            font-size: 0.7rem;
+            color: #4a5568;
+            margin-top: 30px;
+        }
+
+        @media (max-width: 550px) {
+            .card {
+                padding: 18px;
+            }
+            .store-name {
+                font-size: 1.8rem;
+            }
+            .btn-link, .grup-link {
+                width: 100%;
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Header Store -->
+        <div class="card">
+            <div class="store-header">
+                <div class="store-name">⚡ DINZXX STORE ⚡</div>
+                <div class="store-tag">GTA SAN ANDREAS MULTIPLAYER (SAMP)</div>
+                <div style="margin-top: 12px;">
+                    <span class="badge-owner">👑 Owner Control</span>
+                    <span style="font-size: 0.7rem; background:#2a2f45; padding:4px 10px; border-radius:40px;">non-web → full editable</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- LIST PRODUK (bisa ditambah/hapus oleh owner) -->
+        <div class="card">
+            <div class="section-title">
+                🛒 LIST PRODUK 
+                <span class="badge-owner" style="background:#2c3e66;">+ / - oleh Owner</span>
+            </div>
+            <div class="produk-list">
+                <span class="produk-item">💰 MONETLOADER</span>
+                <span class="produk-item">🎮 UIC CPRP</span>
+                <span class="produk-item">🚗 KENDARAAN CPRP</span>
+                <span class="produk-item">🏠 HOUSE CPRP</span>
+                <span class="produk-item">🔓 CRACK & CLIP CPRP</span>
+                <span class="produk-item">🔫 SENJATA CPRP</span>
+                <span class="produk-item">✨ DAN LAIN LAIN</span>
+            </div>
+            <div class="note-edit" style="margin-top: 18px;">
+                ℹ️ Owner dapat MENAMBAH atau MENGHAPUS produk kapan saja tanpa pemberitahuan.
+            </div>
+        </div>
+
+        <!-- LINK GRUP (bisa diubah/hapus oleh owner) -->
+        <div class="card">
+            <div class="section-title">
+                👥 LINK GRUP DINZXX
+                <span class="badge-owner" style="background:#2c3e66;">edit / hapus oleh owner</span>
+            </div>
+            <div class="grup-list">
+                <div class="grup-link">
+                    <span class="grup-nama">🔰 DINZXX V1</span>
+                    <a href="https://chat.whatsapp.com/LI4oXW8TErH9zwXwtGYT5t?mode=gi_t" target="_blank" rel="noopener noreferrer" class="btn-link">💬 Join Group →</a>
+                </div>
+                <div class="grup-link">
+                    <span class="grup-nama">🔰 DINZXX V2</span>
+                    <a href="https://chat.whatsapp.com/Kpqs6XCdryW3a4fw2y6pEO?mode=gi_t" target="_blank" rel="noopener noreferrer" class="btn-link">💬 Join Group →</a>
+                </div>
+                <div class="grup-link">
+                    <span class="grup-nama">🔰 DINZXX V3</span>
+                    <a href="https://chat.whatsapp.com/LeIXIhH6gnl6Frx4Il5Xog?mode=gi_t" target="_blank" rel="noopener noreferrer" class="btn-link">💬 Join Group →</a>
+                </div>
+            </div>
+            <div class="note-edit" style="margin-top: 12px;">
+                ⚠️ Semua link grup bisa DIUBAH atau DIHAPUS oleh Owner kapan saja.
+            </div>
+        </div>
+
+        <!-- SALURAN INFO STOCK & TESTIMONI (bisa diubah/hapus) -->
+        <div class="card">
+            <div class="section-title">
+                📢 SALURAN & INFO
+                <span class="badge-owner" style="background:#2c3e66;">bisa diubah/hapus</span>
+            </div>
+            
+            <div class="channel-card">
+                <div class="channel-title">📦 INFO STOCK DINZXX</div>
+                <a href="https://whatsapp.com/channel/0029VbBKFh0CnA81NFlaN70S" target="_blank" rel="noopener noreferrer" class="btn-link">📢 Lihat Stock →</a>
+            </div>
+            
+            <div class="channel-card">
+                <div class="channel-title">⭐ TESTIMONI DINZXX</div>
+                <a href="https://whatsapp.com/channel/0029Vb7LsxaL2ATuupaq7u2J" target="_blank" rel="noopener noreferrer" class="btn-link">⭐ Lihat Testimoni →</a>
+            </div>
+
+            <div class="note-edit">
+                🔁 Owner dapat mengubah atau menghapus link saluran kapan saja sesuai kebutuhan.
+            </div>
+        </div>
+
+        <!-- PENJELASAN OWNER (bisa edit semua) -->
+        <div class="card" style="background:#0a0e1a;">
+            <div class="section-title" style="border-left-color:#ff9800;">
+                🛠️ OWNER NOTE
+            </div>
+            <p style="line-height: 1.5; margin-bottom: 8px;">✅ <strong>List produk</strong> → bisa ditambah & dihapus oleh Owner.<br>
+            ✅ <strong>Link Grup (V1, V2, V3)</strong> → bisa diubah & dihapus oleh Owner.<br>
+            ✅ <strong>Saluran Info Stock & Testimoni</strong> → bisa diubah & dihapus oleh Owner.<br>
+            ✅ Halaman ini bukan web dinamis, namun bisa langsung diedit kodenya (HTML) untuk mengubah semua konten.</p>
+            <hr>
+            <p style="font-size: 0.75rem; color:#7e8aa2;">📌 DINZXX STORE — GTA SAMP | Semua hak edit ada di tangan Owner. Web ini hanya tampilan statis agar mudah dibagikan ke pelanggan.</p>
+        </div>
+        
+        <div class="footer">
+            DINZXX STORE © 2026 | Tampilan dapat diubah kapan saja oleh owner
+        </div>
+    </div>
+</body>
+</html>
